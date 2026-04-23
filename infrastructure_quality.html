@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure Quality - City of Panabo CBMS 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .animated-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in-up">
+            <h1 class="text-5xl font-bold text-white mb-4">Infrastructure Quality</h1>
+            <p class="text-xl text-white opacity-90">Housing & Public Infrastructure - City of Panabo CBMS 2024</p>
+        </header>
+
+        <!-- Overview -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Infrastructure Overview</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="animated-number" id="totalHouseholds">40,523</div>
+                    <p class="text-lg mt-2">Total Households</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="animated-number" id="strongMaterials">89.1%</div>
+                    <p class="text-lg mt-2">Strong Materials</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="animated-number" id="roadAccess">76.8%</div>
+                    <p class="text-lg mt-2">Road Access</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <div class="animated-number" id="networkCoverage">94.2%</div>
+                    <p class="text-lg mt-2">Network Coverage</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Housing Material Quality -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Housing Material Quality</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="materialQualityChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-th-large text-green-500 mr-2"></i>
+                                Strong Floor Materials
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">89.2%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 89.2%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">Concrete, tiles, wood</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-roof text-blue-500 mr-2"></i>
+                                Strong Roof Materials
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">92.7%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-blue-500 h-3 rounded-full" style="width: 92.7%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">Galvanized iron, concrete</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-border-style text-purple-500 mr-2"></i>
+                                Strong Wall Materials
+                            </span>
+                            <span class="text-2xl font-bold text-purple-600">85.4%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-purple-500 h-3 rounded-full" style="width: 85.4%"></div>
+                        </div>
+                        <p class="text-gray-600 text-sm">Concrete, wood, half-brick</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transportation Infrastructure -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Transportation Infrastructure</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="transportationChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-bus text-blue-500 mr-2"></i>
+                                Public Transportation
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">76.8%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Households with access to public transport</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-road text-green-500 mr-2"></i>
+                                All-Weather Roads
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">82.3%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Barangays with all-weather road access</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-parking text-orange-500 mr-2"></i>
+                                Parking Facilities
+                            </span>
+                            <span class="text-2xl font-bold text-orange-600">68.5%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Areas with adequate parking</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Infrastructure -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Communication Infrastructure</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="communicationChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-signal text-green-500 mr-2"></i>
+                                Mobile Network Signal
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">94.2%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Areas with strong mobile signal</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-wifi text-blue-500 mr-2"></i>
+                                Internet Access
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">78.4%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Households with internet connection</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-broadcast-tower text-purple-500 mr-2"></i>
+                                Radio/TV Coverage
+                            </span>
+                            <span class="text-2xl font-bold text-purple-600">91.7%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Areas with broadcast coverage</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Utilities Infrastructure -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Utilities Infrastructure</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="utilitiesChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-bolt text-yellow-500 mr-2"></i>
+                                Electricity Coverage
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">95.8%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Households with electricity connection</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-tint text-blue-500 mr-2"></i>
+                                Water Supply Coverage
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">92.3%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Households with piped water access</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-trash text-green-500 mr-2"></i>
+                                Waste Collection
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">87.6%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Areas with regular waste collection</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Infrastructure Quality by Barangay -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Infrastructure Quality by Barangay</h2>
+            <div class="chart-container">
+                <canvas id="barangayInfrastructureChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Development Priorities -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Infrastructure Development Priorities</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="animated-number" id="housingImprovement">2,345</div>
+                    <p class="text-lg mt-2">Housing Improvements</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="animated-number" id="roadProjects">45</div>
+                    <p class="text-lg mt-2">Road Projects</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <div class="animated-number" id="waterProjects">23</div>
+                    <p class="text-lg mt-2">Water Projects</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <div class="text-center mt-12">
+            <a href="index.html" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition mr-4">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+            <a href="housing_utilities.html" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition mr-4">
+                <i class="fas fa-home mr-2"></i> Housing
+            </a>
+            <a href="sdg_indicators.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-globe mr-2"></i> SDG Indicators
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Chart configurations
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        };
+
+        // Material Quality Chart
+        const materialCtx = document.getElementById('materialQualityChart').getContext('2d');
+        new Chart(materialCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Floor Quality', 'Roof Quality', 'Wall Quality', 'Foundation', 'Windows', 'Doors'],
+                datasets: [{
+                    label: 'Strong Materials (%)',
+                    data: [89.2, 92.7, 85.4, 87.6, 91.3, 88.9],
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(102, 126, 234, 1)'
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Transportation Chart
+        const transportCtx = document.getElementById('transportationChart').getContext('2d');
+        new Chart(transportCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Public Transport', 'All-Weather Roads', 'Parking', 'Bike Lanes', 'Sidewalks'],
+                datasets: [{
+                    label: 'Coverage (%)',
+                    data: [76.8, 82.3, 68.5, 45.2, 71.6],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(236, 72, 153, 0.8)'
+                    ],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Transportation Infrastructure Coverage'
+                    }
+                }
+            }
+        });
+
+        // Communication Chart
+        const commCtx = document.getElementById('communicationChart').getContext('2d');
+        new Chart(commCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Mobile Signal', 'Internet Access', 'Radio/TV Coverage'],
+                datasets: [{
+                    data: [94.2, 78.4, 91.7],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(147, 51, 234, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Communication Infrastructure Coverage'
+                    }
+                }
+            }
+        });
+
+        // Utilities Chart
+        const utilitiesCtx = document.getElementById('utilitiesChart').getContext('2d');
+        new Chart(utilitiesCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Electricity', 'Water Supply', 'Waste Collection', 'Drainage'],
+                datasets: [{
+                    data: [95.8, 92.3, 87.6, 79.4],
+                    backgroundColor: [
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(147, 51, 234, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Utilities Infrastructure Coverage'
+                    }
+                }
+            }
+        });
+
+        // Barangay Infrastructure Chart
+        const barangayCtx = document.getElementById('barangayInfrastructureChart').getContext('2d');
+        new Chart(barangayCtx, {
+            type: 'bar',
+            data: {
+                labels: ['A. O. Floirendo', 'Datu Abdul Dadia', 'Buenavista', 'New Pandan', 'Pandapan', 'San Francisco', 'San Nicolas', 'Santa Cruz', 'Santo Niño', 'Southern Davao'],
+                datasets: [
+                    {
+                        label: 'Housing Quality',
+                        data: [92.3, 87.6, 89.4, 91.2, 88.7, 90.5, 86.9, 91.8, 89.6, 87.3],
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    },
+                    {
+                        label: 'Infrastructure Access',
+                        data: [88.5, 82.3, 85.7, 87.9, 84.2, 86.8, 83.1, 88.2, 85.9, 83.6],
+                        backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                    }
+                ]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Infrastructure Quality by Barangay (%)'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

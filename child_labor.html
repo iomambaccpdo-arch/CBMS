@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Labor - City of Panabo CBMS 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .animated-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in-up">
+            <h1 class="text-5xl font-bold text-white mb-4">Child Labor</h1>
+            <p class="text-xl text-white opacity-90">Children aged 5-17 years - City of Panabo CBMS 2024</p>
+        </header>
+
+        <!-- Overview -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Child Labor Overview</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="animated-number" id="totalChildren">44,234</div>
+                    <p class="text-lg mt-2">Total Children (5-17)</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="animated-number" id="workingChildren">1,234</div>
+                    <p class="text-lg mt-2">Working Children</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="animated-number" id="childLaborRate">2.8%</div>
+                    <p class="text-lg mt-2">Child Labor Rate</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="animated-number" id="notInSchool">567</div>
+                    <p class="text-lg mt-2">Not in School</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Working Children by Age -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Working Children by Age Group</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="ageGroupChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-child text-red-500 mr-2"></i>
+                                5-9 years
+                            </span>
+                            <span class="text-2xl font-bold text-red-600">123</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">9.9% of working children</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-child text-orange-500 mr-2"></i>
+                                10-14 years
+                            </span>
+                            <span class="text-2xl font-bold text-orange-600">456</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">37.0% of working children</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-child text-blue-500 mr-2"></i>
+                                15-17 years
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">655</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">53.1% of working children</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Working Children by Sex -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Working Children by Sex</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="sexChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sexByAgeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Working Children by Occupation -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Working Children by Occupation</h2>
+            <div class="chart-container">
+                <canvas id="occupationChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Schooling Status -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Schooling Status of Working Children</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="schoolingChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-school text-green-500 mr-2"></i>
+                                Working and Studying
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">667</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">54.0% of working children</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-briefcase text-blue-500 mr-2"></i>
+                                Working Only
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">567</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">46.0% of working children</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Working Hours -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Working Hours</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="workingHoursChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <h3 class="font-bold text-lg mb-2">Hazardous Work</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">In Hazardous Conditions</span>
+                                <span class="font-bold text-red-600">234</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Not Hazardous</span>
+                                <span class="font-bold text-green-600">1,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <h3 class="font-bold text-lg mb-2">Work Permit Status</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">With Work Permit</span>
+                                <span class="font-bold text-blue-600">45</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Without Work Permit</span>
+                                <span class="font-bold text-orange-600">1,189</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interventions Needed -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Key Interventions Needed</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="animated-number" id="protectionServices">234</div>
+                    <p class="text-lg mt-2">Need Protection</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="animated-number" id="educationSupport">567</div>
+                    <p class="text-lg mt-2">Need Education Support</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="animated-number" id="familySupport">345</div>
+                    <p class="text-lg mt-2">Need Family Support</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="animated-number" id="counseling">123</div>
+                    <p class="text-lg mt-2">Need Counseling</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <div class="text-center mt-12">
+            <a href="index.html" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition mr-4">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+            <a href="employment_labor.html" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition mr-4">
+                <i class="fas fa-briefcase mr-2"></i> Employment
+            </a>
+            <a href="education_statistics.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-graduation-cap mr-2"></i> Education
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Chart configurations
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        };
+
+        // Age Group Chart
+        const ageCtx = document.getElementById('ageGroupChart').getContext('2d');
+        new Chart(ageCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['5-9 years', '10-14 years', '15-17 years'],
+                datasets: [{
+                    data: [9.9, 37.0, 53.1],
+                    backgroundColor: [
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(59, 130, 246, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Working Children by Age Group (%)'
+                    }
+                }
+            }
+        });
+
+        // Sex Chart
+        const sexCtx = document.getElementById('sexChart').getContext('2d');
+        new Chart(sexCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Male', 'Female'],
+                datasets: [{
+                    data: [68.5, 31.5],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(236, 72, 153, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Working Children by Sex (%)'
+                    }
+                }
+            }
+        });
+
+        // Sex by Age Chart
+        const sexAgeCtx = document.getElementById('sexByAgeChart').getContext('2d');
+        new Chart(sexAgeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['5-9 years', '10-14 years', '15-17 years'],
+                datasets: [
+                    {
+                        label: 'Male',
+                        data: [89, 312, 445],
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    },
+                    {
+                        label: 'Female',
+                        data: [34, 144, 210],
+                        backgroundColor: 'rgba(236, 72, 153, 0.8)',
+                    }
+                ]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Working Children by Sex and Age'
+                    }
+                }
+            }
+        });
+
+        // Occupation Chart
+        const occupationCtx = document.getElementById('occupationChart').getContext('2d');
+        new Chart(occupationCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Agriculture', 'Fishing', 'Services', 'Construction', 'Manufacturing', 'Trading', 'Others'],
+                datasets: [{
+                    label: 'Number of Children',
+                    data: [456, 123, 234, 89, 67, 156, 109],
+                    backgroundColor: 'rgba(147, 51, 234, 0.8)',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Working Children by Occupation'
+                    }
+                }
+            }
+        });
+
+        // Schooling Chart
+        const schoolingCtx = document.getElementById('schoolingChart').getContext('2d');
+        new Chart(schoolingCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Working and Studying', 'Working Only'],
+                datasets: [{
+                    data: [54.0, 46.0],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(59, 130, 246, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Schooling Status of Working Children'
+                    }
+                }
+            }
+        });
+
+        // Working Hours Chart
+        const workingHoursCtx = document.getElementById('workingHoursChart').getContext('2d');
+        new Chart(workingHoursCtx, {
+            type: 'bar',
+            data: {
+                labels: ['< 10 hours', '10-20 hours', '20-30 hours', '> 30 hours'],
+                datasets: [{
+                    label: 'Number of Children',
+                    data: [234, 456, 387, 157],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(251, 146, 60, 0.8)',
+                        'rgba(239, 68, 68, 0.8)'
+                    ],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Working Hours per Week'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

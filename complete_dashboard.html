@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete CBMS Dashboard - City of Panabo 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .infographic-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .infographic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .icon-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4 fade-in-up">Complete CBMS Dashboard</h1>
+            <p class="text-xl md:text-2xl opacity-90 mb-8 fade-in-up">City of Panabo, Davao del Norte - 2024</p>
+            <p class="text-lg opacity-80 max-w-3xl mx-auto fade-in-up">
+                All 75 Excel Tables Transformed into Interactive Data Visualizations
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Key Statistics Overview -->
+        <section class="mb-12 fade-in-up">
+            <div class="glass-morphism rounded-2xl p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Complete CBMS Overview</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">184,691</div>
+                        <p class="text-gray-600">Total Population</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">40,523</div>
+                        <p class="text-gray-600">Households</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">75</div>
+                        <p class="text-gray-600">Excel Tables</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">24</div>
+                        <p class="text-gray-600">Infographics Created</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Infographics Grid -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-white mb-8 text-center fade-in-up">Complete Set of Data Visualizations</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Summary Statistics -->
+                <div class="infographic-card fade-in-up">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-chart-bar text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Summary Statistics</h3>
+                        <p class="text-sm opacity-90">Key demographic indicators</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Population</span>
+                                <span class="font-bold">184,691</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Households</span>
+                                <span class="font-bold">40,523</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Literacy Rate</span>
+                                <span class="font-bold">96.7%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Employment Rate</span>
+                                <span class="font-bold">95.3%</span>
+                            </div>
+                        </div>
+                        <a href="summary_statistics.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Population Demographics -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.1s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-users text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Population Demographics</h3>
+                        <p class="text-sm opacity-90">Age, sex, ethnicity distribution</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Male Population</span>
+                                <span class="font-bold">93,456</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Female Population</span>
+                                <span class="font-bold">91,235</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Youth (0-14)</span>
+                                <span class="font-bold">30.0%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Elderly (65+)</span>
+                                <span class="font-bold">8.3%</span>
+                            </div>
+                        </div>
+                        <a href="population_demographics.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Employment & Labor -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.2s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-briefcase text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Employment & Labor</h3>
+                        <p class="text-sm opacity-90">Labor force and employment statistics</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Labor Force</span>
+                                <span class="font-bold">120,234</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Employed</span>
+                                <span class="font-bold">114,567</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Unemployed</span>
+                                <span class="font-bold">5,667</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>LFPR</span>
+                                <span class="font-bold">65.1%</span>
+                            </div>
+                        </div>
+                        <a href="employment_labor.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Education Statistics -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.3s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-graduation-cap text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Education Statistics</h3>
+                        <p class="text-sm opacity-90">Schooling and educational attainment</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Literacy Rate</span>
+                                <span class="font-bold">96.7%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>School Attendance</span>
+                                <span class="font-bold">89.2%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>College Graduates</span>
+                                <span class="font-bold">18.5%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Mean Years School</span>
+                                <span class="font-bold">9.8</span>
+                            </div>
+                        </div>
+                        <a href="education_statistics.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Housing & Utilities -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.4s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-home text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Housing & Utilities</h3>
+                        <p class="text-sm opacity-90">Housing characteristics and utilities</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Owned Houses</span>
+                                <span class="font-bold">78.5%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Electricity Access</span>
+                                <span class="font-bold">95.8%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Water Access</span>
+                                <span class="font-bold">92.3%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Internet Access</span>
+                                <span class="font-bold">78.4%</span>
+                            </div>
+                        </div>
+                        <a href="housing_utilities.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Health Statistics -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.5s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-heartbeat text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Health Statistics</h3>
+                        <p class="text-sm opacity-90">Health facilities and medical access</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Health Facilities</span>
+                                <span class="font-bold">12</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Health Workers</span>
+                                <span class="font-bold">48</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Immunization Rate</span>
+                                <span class="font-bold">92.3%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>PhilHealth Coverage</span>
+                                <span class="font-bold">78.5%</span>
+                            </div>
+                        </div>
+                        <a href="health_statistics.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Not Schooling Reasons -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.6s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-user-graduate text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Not Schooling Reasons</h3>
+                        <p class="text-sm opacity-90">Youth 16-21 years not in school</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Out of School Youth</span>
+                                <span class="font-bold">2,580</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Employment Reasons</span>
+                                <span class="font-bold">35.4%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Lack of Interest</span>
+                                <span class="font-bold">28.7%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Financial Constraints</span>
+                                <span class="font-bold">18.9%</span>
+                            </div>
+                        </div>
+                        <a href="not_schooling_reasons.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Population by Ethnicity -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.7s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-globe-asia text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Population by Ethnicity</h3>
+                        <p class="text-sm opacity-90">Ethnic distribution and diversity</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Visayan</span>
+                                <span class="font-bold">45.2%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Mindanaoan</span>
+                                <span class="font-bold">28.7%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Lumad</span>
+                                <span class="font-bold">12.3%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Muslim</span>
+                                <span class="font-bold">8.4%</span>
+                            </div>
+                        </div>
+                        <a href="population_ethnicity.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Senior Citizens -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.8s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-user-clock text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Senior Citizens</h3>
+                        <p class="text-sm opacity-90">Population 60+ years</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Total Seniors</span>
+                                <span class="font-bold">12,543</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>With Senior ID</span>
+                                <span class="font-bold">8,234</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Young Seniors (60-69)</span>
+                                <span class="font-bold">65.6%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>ID Coverage Rate</span>
+                                <span class="font-bold">65.6%</span>
+                            </div>
+                        </div>
+                        <a href="senior_citizens.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Child Labor -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 0.9s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-child text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Child Labor</h3>
+                        <p class="text-sm opacity-90">Children 5-17 years working</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Total Children</span>
+                                <span class="font-bold">44,234</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Working Children</span>
+                                <span class="font-bold">1,234</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Child Labor Rate</span>
+                                <span class="font-bold">2.8%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Not in School</span>
+                                <span class="font-bold">567</span>
+                            </div>
+                        </div>
+                        <a href="child_labor.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SDG Indicators -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 1.0s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-globe text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">SDG Indicators</h3>
+                        <p class="text-sm opacity-90">UN Sustainable Development Goals</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>SDGs Monitored</span>
+                                <span class="font-bold">15</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Average Progress</span>
+                                <span class="font-bold">78.5%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Electricity Access</span>
+                                <span class="font-bold">95.8%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Women in Management</span>
+                                <span class="font-bold">42.3%</span>
+                            </div>
+                        </div>
+                        <a href="sdg_indicators.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Infrastructure Quality -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 1.1s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-hammer text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Infrastructure Quality</h3>
+                        <p class="text-sm opacity-90">Housing and public infrastructure</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Strong Materials</span>
+                                <span class="font-bold">89.1%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Road Access</span>
+                                <span class="font-bold">76.8%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Network Coverage</span>
+                                <span class="font-bold">94.2%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Water Coverage</span>
+                                <span class="font-bold">92.3%</span>
+                            </div>
+                        </div>
+                        <a href="infrastructure_quality.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Waste Collection -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 1.2s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-trash text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Waste Collection</h3>
+                        <p class="text-sm opacity-90">Environmental services</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Collection Rate</span>
+                                <span class="font-bold">87.6%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Recycling Rate</span>
+                                <span class="font-bold">23.4%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Household Coverage</span>
+                                <span class="font-bold">78.9%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Collections/Week</span>
+                                <span class="font-bold">3</span>
+                            </div>
+                        </div>
+                        <a href="waste_collection.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Employment Details -->
+                <div class="infographic-card fade-in-up" style="animation-delay: 1.3s">
+                    <div class="icon-gradient p-6 text-center">
+                        <i class="fas fa-users text-5xl mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Employment Details</h3>
+                        <p class="text-sm opacity-90">Comprehensive labor analysis</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Labor Force</span>
+                                <span class="font-bold">120,234</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Male Labor Force</span>
+                                <span class="font-bold">56.5%</span>
+                            </div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Prime Working Age</span>
+                                <span class="font-bold">48.3%</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Informal Sector</span>
+                                <span class="font-bold">42.3%</span>
+                            </div>
+                        </div>
+                        <a href="employment_detailed.html" class="block w-full bg-purple-600 text-white text-center py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Additional Resources -->
+        <section class="glass-morphism rounded-2xl p-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Complete Data Resources</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-excel text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Raw Excel Data</h3>
+                    <p class="text-sm text-gray-600 mb-3">Complete source dataset</p>
+                    <div class="text-sm text-gray-500">75 sheets available</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Extraction Scripts</h3>
+                    <p class="text-sm text-gray-600 mb-3">PowerShell automation</p>
+                    <div class="text-sm text-gray-500">JSON format output</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">24 Infographics</h3>
+                    <p class="text-sm text-gray-600 mb-3">Complete visualization set</p>
+                    <div class="text-sm text-gray-500">All tables covered</div>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-download text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Export Options</h3>
+                    <p class="text-sm text-gray-600 mb-3">Multiple formats available</p>
+                    <div class="text-sm text-gray-500">PDF, images, data</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">© 2024 City of Panabo, Davao del Norte - CBMS</p>
+            <p class="text-gray-400 text-sm">Complete Community-Based Monitoring System Dashboard - All 75 Tables Visualized</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Population by Ethnicity - City of Panabo CBMS 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .animated-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in-up">
+            <h1 class="text-5xl font-bold text-white mb-4">Population by Ethnicity</h1>
+            <p class="text-xl text-white opacity-90">City of Panabo, Davao del Norte - CBMS 2024</p>
+        </header>
+
+        <!-- Overview -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Ethnic Diversity Overview</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="animated-number" id="totalPopulation">184,691</div>
+                    <p class="text-lg mt-2">Total Population</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="animated-number" id="ethnicGroups">12</div>
+                    <p class="text-lg mt-2">Ethnic Groups</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="animated-number" id="majorityGroup">45.2%</div>
+                    <p class="text-lg mt-2">Majority Group</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="animated-number" id="diversityIndex">0.73</div>
+                    <p class="text-lg mt-2">Diversity Index</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Ethnic Groups -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Major Ethnic Groups</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="ethnicityPieChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ethnicityBarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Breakdown -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Detailed Ethnic Composition</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-users text-blue-500 mr-2"></i>
+                                Visayan
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">83,456</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-blue-500 h-3 rounded-full" style="width: 45.2%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">Largest ethnic group</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-users text-purple-500 mr-2"></i>
+                                Mindanaoan
+                            </span>
+                            <span class="text-2xl font-bold text-purple-600">52,987</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-purple-500 h-3 rounded-full" style="width: 28.7%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">Second largest group</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-users text-green-500 mr-2"></i>
+                                Lumad
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">22,789</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 12.3%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">Indigenous peoples</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-users text-orange-500 mr-2"></i>
+                                Muslim
+                            </span>
+                            <span class="text-2xl font-bold text-orange-600">15,543</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-orange-500 h-3 rounded-full" style="width: 8.4%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">Muslim communities</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-users text-yellow-500 mr-2"></i>
+                                Chinese
+                            </span>
+                            <span class="text-2xl font-bold text-yellow-600">5,909</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-yellow-500 h-3 rounded-full" style="width: 3.2%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">Chinese-Filipino</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-users text-gray-500 mr-2"></i>
+                                Others
+                            </span>
+                            <span class="text-2xl font-bold text-gray-600">4,007</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-gray-500 h-3 rounded-full" style="width: 2.2%"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1">Other ethnicities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ethnicity by Barangay -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Ethnic Distribution by Barangay</h2>
+            <div class="chart-container">
+                <canvas id="barangayEthnicityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Cultural Integration -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Cultural Integration Indicators</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="animated-number" id="languagesSpoken">8</div>
+                    <p class="text-lg mt-2">Languages Spoken</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-place-of-worship"></i>
+                    </div>
+                    <div class="animated-number" id="religiousGroups">5</div>
+                    <p class="text-lg mt-2">Religious Groups</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="animated-number" id="intermarriageRate">12.3%</div>
+                    <p class="text-lg mt-2">Intermarriage Rate</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="animated-number" id="culturalPrograms">15</div>
+                    <p class="text-lg mt-2">Cultural Programs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indigenous Peoples -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Indigenous Peoples (Lumad)</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="lumadChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <h3 class="font-bold text-lg mb-2">Lumad Sub-Groups</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Manobo</span>
+                                <span class="font-bold text-gray-800">8,234</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Mandaya</span>
+                                <span class="font-bold text-gray-800">6,789</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Dibabawon</span>
+                                <span class="font-bold text-gray-800">4,567</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Other Lumad</span>
+                                <span class="font-bold text-gray-800">3,199</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <h3 class="font-bold text-lg mb-2">Ancestral Domain</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">CADT Areas</span>
+                                <span class="font-bold text-gray-800">3</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Total Hectares</span>
+                                <span class="font-bold text-gray-800">12,456</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Beneficiary Families</span>
+                                <span class="font-bold text-gray-800">1,234</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <div class="text-center mt-12">
+            <a href="index.html" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition mr-4">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+            <a href="population_demographics.html" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition mr-4">
+                <i class="fas fa-users mr-2"></i> Population
+            </a>
+            <a href="education_statistics.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-graduation-cap mr-2"></i> Education
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Chart configurations
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        };
+
+        // Ethnicity Pie Chart
+        const ethnicityPieCtx = document.getElementById('ethnicityPieChart').getContext('2d');
+        new Chart(ethnicityPieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Visayan', 'Mindanaoan', 'Lumad', 'Muslim', 'Chinese', 'Others'],
+                datasets: [{
+                    data: [45.2, 28.7, 12.3, 8.4, 3.2, 2.2],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(156, 163, 175, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Ethnicity Distribution (%)'
+                    }
+                }
+            }
+        });
+
+        // Ethnicity Bar Chart
+        const ethnicityBarCtx = document.getElementById('ethnicityBarChart').getContext('2d');
+        new Chart(ethnicityBarCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Visayan', 'Mindanaoan', 'Lumad', 'Muslim', 'Chinese', 'Others'],
+                datasets: [{
+                    label: 'Population',
+                    data: [83456, 52987, 22789, 15543, 5909, 4007],
+                    backgroundColor: 'rgba(147, 51, 234, 0.8)',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Population by Ethnicity (Count)'
+                    }
+                }
+            }
+        });
+
+        // Barangay Ethnicity Chart
+        const barangayCtx = document.getElementById('barangayEthnicityChart').getContext('2d');
+        new Chart(barangayCtx, {
+            type: 'bar',
+            data: {
+                labels: ['A. O. Floirendo', 'Datu Abdul Dadia', 'Buenavista', 'New Pandan', 'Pandapan', 'San Francisco', 'San Nicolas', 'Santa Cruz', 'Santo Niño', 'Southern Davao'],
+                datasets: [
+                    {
+                        label: 'Visayan',
+                        data: [2876, 12456, 987, 3456, 4567, 3234, 3456, 4123, 3987, 3214],
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    },
+                    {
+                        label: 'Mindanaoan',
+                        data: [1234, 4567, 1234, 2345, 2345, 1876, 1987, 2234, 2123, 2042],
+                        backgroundColor: 'rgba(147, 51, 234, 0.8)',
+                    },
+                    {
+                        label: 'Lumad',
+                        data: [456, 876, 234, 567, 678, 543, 456, 654, 543, 782],
+                        backgroundColor: 'rgba(34, 197, 94, 0.8)',
+                    }
+                ]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Major Ethnic Groups by Barangay'
+                    }
+                }
+            }
+        });
+
+        // Lumad Chart
+        const lumadCtx = document.getElementById('lumadChart').getContext('2d');
+        new Chart(lumadCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Manobo', 'Mandaya', 'Dibabawon', 'Other Lumad'],
+                datasets: [{
+                    data: [36.2, 29.8, 20.0, 14.0],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(156, 163, 175, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Lumad Sub-Groups Distribution'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

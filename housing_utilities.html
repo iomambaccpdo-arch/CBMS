@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housing & Utilities - City of Panabo CBMS 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .animated-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in-up">
+            <h1 class="text-5xl font-bold text-white mb-4">Housing & Utilities</h1>
+            <p class="text-xl text-white opacity-90">City of Panabo, Davao del Norte - CBMS 2024</p>
+        </header>
+
+        <!-- Housing Overview -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Housing Overview</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="animated-number" id="totalHouseholds">40,523</div>
+                    <p class="text-lg mt-2">Total Households</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="animated-number" id="ownedHouses">78.5%</div>
+                    <p class="text-lg mt-2">Owned Houses</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="animated-number" id="avgHouseholdSize">4.6</div>
+                    <p class="text-lg mt-2">Avg Household Size</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="animated-number" id="secureTenure">85.2%</div>
+                    <p class="text-lg mt-2">Secure Tenure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Utilities Access -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Utilities Access</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="utilitiesChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-bolt text-yellow-500 mr-2"></i>
+                                Electricity Access
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">95.8%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 95.8%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-tint text-blue-500 mr-2"></i>
+                                Clean Water Access
+                            </span>
+                            <span class="text-2xl font-bold text-blue-600">92.3%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-blue-500 h-3 rounded-full" style="width: 92.3%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-wifi text-purple-500 mr-2"></i>
+                                Internet Access
+                            </span>
+                            <span class="text-2xl font-bold text-purple-600">78.4%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-purple-500 h-3 rounded-full" style="width: 78.4%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold flex items-center">
+                                <i class="fas fa-trash text-green-500 mr-2"></i>
+                                Waste Collection
+                            </span>
+                            <span class="text-2xl font-bold text-green-600">87.6%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 87.6%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Housing Characteristics -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Housing Characteristics</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="buildingTypeChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="roofMaterialChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Water and Sanitation -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Water and Sanitation</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="waterSourceChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="toiletFacilityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cooking Fuel -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Cooking Fuel & Energy</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="cookingFuelChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <h3 class="font-bold text-lg mb-2">Clean Fuel Usage</h3>
+                        <div class="flex justify-between items-center">
+                            <span>Using Clean Fuels</span>
+                            <span class="text-2xl font-bold text-green-600">68.7%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">LPG, electricity, biogas</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span>Using Solid Fuels</span>
+                            <span class="text-2xl font-bold text-orange-600">31.3%</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Wood, charcoal, agricultural waste</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Infrastructure Quality -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Infrastructure Quality</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="infrastructureRadarChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Strong Floor Materials</span>
+                            <span class="text-2xl font-bold text-green-600">89.2%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Strong Roof Materials</span>
+                            <span class="text-2xl font-bold text-green-600">92.7%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Strong Wall Materials</span>
+                            <span class="text-2xl font-bold text-green-600">85.4%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Public Transportation</span>
+                            <span class="text-2xl font-bold text-blue-600">76.8%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Network and Communication -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Network & Communication</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <div class="animated-number" id="networkSignal">94.2%</div>
+                    <p class="text-lg mt-2">Network Signal Available</p>
+                </div>
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="animated-number" id="mobileOwnership">87.5%</div>
+                    <p class="text-lg mt-2">Mobile Phone Ownership</p>
+                </div>
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="animated-number" id="computerAccess">45.3%</div>
+                    <p class="text-lg mt-2">Computer Access</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <div class="text-center mt-12">
+            <a href="index.html" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition mr-4">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+            <a href="education_statistics.html" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition mr-4">
+                <i class="fas fa-graduation-cap mr-2"></i> Education
+            </a>
+            <a href="health_statistics.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-heartbeat mr-2"></i> Health
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Chart configurations
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        };
+
+        // Utilities Chart
+        const utilitiesCtx = document.getElementById('utilitiesChart').getContext('2d');
+        new Chart(utilitiesCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Electricity', 'Water', 'Internet', 'Waste Collection', 'Sanitation', 'Clean Fuel'],
+                datasets: [{
+                    label: 'Access Rate (%)',
+                    data: [95.8, 92.3, 78.4, 87.6, 89.1, 68.7],
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(102, 126, 234, 1)'
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Building Type Chart
+        const buildingCtx = document.getElementById('buildingTypeChart').getContext('2d');
+        new Chart(buildingCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Single House', 'Apartment', 'Duplex', 'Commercial/Residential', 'Others'],
+                datasets: [{
+                    data: [68.5, 18.2, 8.7, 3.2, 1.4],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(156, 163, 175, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Building Type Distribution'
+                    }
+                }
+            }
+        });
+
+        // Roof Material Chart
+        const roofCtx = document.getElementById('roofMaterialChart').getContext('2d');
+        new Chart(roofCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Concrete', 'Galvanized Iron', 'Wood', 'Nipa', 'Others'],
+                datasets: [{
+                    label: 'Percentage',
+                    data: [45.7, 38.2, 12.3, 2.8, 1.0],
+                    backgroundColor: 'rgba(147, 51, 234, 0.8)',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Roof Material Distribution'
+                    }
+                }
+            }
+        });
+
+        // Water Source Chart
+        const waterCtx = document.getElementById('waterSourceChart').getContext('2d');
+        new Chart(waterCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Piped Water', 'Deep Well', 'Spring', 'Bottled Water', 'Others'],
+                datasets: [{
+                    data: [58.3, 22.7, 12.4, 4.2, 2.4],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(156, 163, 175, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Main Water Source'
+                    }
+                }
+            }
+        });
+
+        // Toilet Facility Chart
+        const toiletCtx = document.getElementById('toiletFacilityChart').getContext('2d');
+        new Chart(toiletCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Water Sealed', 'Pit Latrine', 'Open Pit', 'No Facility', 'Others'],
+                datasets: [{
+                    label: 'Percentage',
+                    data: [78.5, 12.3, 4.7, 2.8, 1.7],
+                    backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Toilet Facility Type'
+                    }
+                }
+            }
+        });
+
+        // Cooking Fuel Chart
+        const fuelCtx = document.getElementById('cookingFuelChart').getContext('2d');
+        new Chart(fuelCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['LPG', 'Electricity', 'Wood', 'Charcoal', 'Biogas', 'Others'],
+                datasets: [{
+                    data: [42.3, 8.7, 28.4, 2.9, 0.3, 17.4],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(156, 163, 175, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(147, 51, 234, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    ...chartOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Cooking Fuel Distribution'
+                    }
+                }
+            }
+        });
+
+        // Infrastructure Radar Chart
+        const infraRadarCtx = document.getElementById('infrastructureRadarChart').getContext('2d');
+        new Chart(infraRadarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Floor Quality', 'Roof Quality', 'Wall Quality', 'Transport', 'Network', 'Drainage'],
+                datasets: [{
+                    label: 'Quality Score (%)',
+                    data: [89.2, 92.7, 85.4, 76.8, 94.2, 82.3],
+                    backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    pointBackgroundColor: 'rgba(34, 197, 94, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(34, 197, 94, 1)'
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

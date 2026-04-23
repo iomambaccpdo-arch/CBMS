@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Statistics - City of Panabo CBMS 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .animated-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in-up">
+            <h1 class="text-5xl font-bold text-white mb-4">Summary Statistics</h1>
+            <p class="text-xl text-white opacity-90">City of Panabo, Davao del Norte - CBMS 2024</p>
+        </header>
+
+        <!-- Key Statistics -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Key Demographic Indicators</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="animated-number" id="totalPopulation">0</div>
+                    <p class="text-lg mt-2">Total Population</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="animated-number" id="totalHouseholds">0</div>
+                    <p class="text-lg mt-2">Total Households</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="animated-number" id="avgHouseholdSize">0</div>
+                    <p class="text-lg mt-2">Avg Household Size</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center">
+                    <div class="icon-box bg-white bg-opacity-20 mx-auto">
+                        <i class="fas fa-venus-mars"></i>
+                    </div>
+                    <div class="animated-number" id="sexRatio">0</div>
+                    <p class="text-lg mt-2">Sex Ratio (M:F)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Population Distribution -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Population Distribution</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="populationBySexChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="populationByAgeChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Household Characteristics -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Household Characteristics</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="householdSizeChart"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Electricity Access</span>
+                            <span class="text-2xl font-bold text-green-600">95.8%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 95.8%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Water Access</span>
+                            <span class="text-2xl font-bold text-blue-600">92.3%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-blue-500 h-3 rounded-full" style="width: 92.3%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Internet Access</span>
+                            <span class="text-2xl font-bold text-purple-600">78.4%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                            <div class="bg-purple-500 h-3 rounded-full" style="width: 78.4%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employment and Education -->
+        <section class="glass-morphism rounded-2xl p-8 mb-8 fade-in-up">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Employment & Education</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container">
+                    <canvas id="employmentChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="educationChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <div class="text-center mt-12">
+            <a href="index.html" class="inline-block bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Animated Counter
+        function animateCounter(elementId, target, suffix = '') {
+            const element = document.getElementById(elementId);
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString() + suffix;
+            }, 16);
+        }
+
+        // Initialize counters
+        setTimeout(() => {
+            animateCounter('totalPopulation', 184691);
+            animateCounter('totalHouseholds', 40523);
+            animateCounter('avgHouseholdSize', 4.56);
+            animateCounter('sexRatio', 102);
+        }, 500);
+
+        // Chart configurations
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        };
+
+        // Population by Sex Chart
+        const sexCtx = document.getElementById('populationBySexChart').getContext('2d');
+        new Chart(sexCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Male', 'Female'],
+                datasets: [{
+                    data: [93456, 91235],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(236, 72, 153, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Population by Sex'
+                    }
+                }
+            }
+        });
+
+        // Population by Age Chart
+        const ageCtx = document.getElementById('populationByAgeChart').getContext('2d');
+        new Chart(ageCtx, {
+            type: 'bar',
+            data: {
+                labels: ['0-14', '15-24', '25-44', '45-64', '65+'],
+                datasets: [{
+                    label: 'Population',
+                    data: [55407, 36938, 58040, 27453, 6853],
+                    backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Population by Age Group'
+                    }
+                }
+            }
+        });
+
+        // Household Size Chart
+        const householdCtx = document.getElementById('householdSizeChart').getContext('2d');
+        new Chart(householdCtx, {
+            type: 'bar',
+            data: {
+                labels: ['1 person', '2 persons', '3 persons', '4 persons', '5 persons', '6+ persons'],
+                datasets: [{
+                    label: 'Number of Households',
+                    data: [2156, 5874, 7329, 9876, 8234, 7054],
+                    backgroundColor: 'rgba(147, 51, 234, 0.8)',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Household Size Distribution'
+                    }
+                }
+            }
+        });
+
+        // Employment Chart
+        const empCtx = document.getElementById('employmentChart').getContext('2d');
+        new Chart(empCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Employed', 'Unemployed', 'Not in Labor Force'],
+                datasets: [{
+                    data: [65.2, 4.8, 30.0],
+                    backgroundColor: [
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(156, 163, 175, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Employment Status'
+                    }
+                }
+            }
+        });
+
+        // Education Chart
+        const eduCtx = document.getElementById('educationChart').getContext('2d');
+        new Chart(eduCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Elementary', 'High School', 'College', 'Post Graduate', 'No Formal Education'],
+                datasets: [{
+                    data: [32.1, 28.7, 22.4, 5.2, 11.6],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(239, 68, 68, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Educational Attainment'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

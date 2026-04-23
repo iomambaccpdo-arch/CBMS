@@ -1,0 +1,75 @@
+﻿List of Tables
+Summary statistics
+Households by size
+Access to internet
+Perception on safety
+Main source of water supply
+Main source of drinking water
+Drinking water service level
+Toilet facility
+Toilet facility service level
+Handwashing facility
+Building type
+Roof material
+Outer walls material
+Floor material
+Residence tenure status
+Access to electricity
+Fuel for cooking
+Access to secure tenure
+Overcrowding status
+Reliance on clean fuel
+Food insecurity experience
+Financial account
+Medical treatment nonavailment
+Population by sex and age group
+Population by sex
+Population by age group
+Not schooling reason of 16-21yo
+Population by ethnicity
+Senior citizen ID
+Farmers and farm workers
+Fisherfolk and fish workers
+Schooling status of 3-24yo
+Schooling status by sex
+Labor force participation (LFP)
+LFP by sex
+LFP by age group
+Key employment statistics
+Child labor
+Working children by sex
+Working children by occupation
+Employed managers
+Class of workers
+Industry group
+Youth engagement
+SHS graduate not in school
+TVET graduate not in school
+tr_working_children_not_in_scho
+tr_public_transportation
+tr_floor_strength
+tr_roof_strength
+tr_outer_wall_strength
+Owned or owner-like house
+tr_employed_occupation_group
+Manufacturing Industry
+Informal employment
+SDG 1.4.1.3
+SDG 1.4.1.4
+SDG 1.4.1.5.p1
+SDG 1.4.1.6.p1a
+SDG 1.4.1.6.p1b
+SDG 1.4.2.p1
+SDG 1.4.s4
+SDG 5.5.2
+SDG 8.3.1
+SDG 8.5.2
+SDG 8.6.1
+SDG 8.7.1.p1
+SDG 8.10.2
+SDG 9.2.2
+SDG 16.1.4.p1
+SDG 17.8.1.p1
+Waste collection
+Network signal
+DRRM
